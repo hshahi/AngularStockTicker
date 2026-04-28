@@ -1,0 +1,145 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.wcard {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  display: grid;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+
+.wcard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.wcard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.wcard__identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.wcard__symbol {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+}
+
+.wcard__name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+}
+
+.wcard__remove {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.wcard__remove:hover {
+  color: var(--color-danger);
+}
+
+.wcard__remove svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wcard__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.wcard__price {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.wcard__change {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+}
+
+.wcard__change--gain {
+  background: var(--color-success-light);
+  color: var(--color-gain);
+}
+
+.wcard__change--loss {
+  background: var(--color-danger-light);
+  color: var(--color-loss);
+}
+
+.wcard__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.wcard__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wcard__detail-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.wcard__detail-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.wcard__sector {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-bg-muted);
+}
+
+.wcard__sector-badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ── Container query for narrow cards ────────────────────────────── */
+@container (max-width: 280px) {
+  .wcard__details {
+    grid-template-columns: 1fr;
+  }
+
+  .wcard__price-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

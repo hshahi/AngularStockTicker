@@ -1,0 +1,23 @@
+<div class="psummary">
+  <div class="psummary__card">
+    <span class="psummary__label">Positions</span>
+    <span class="psummary__value font-mono">{{ summary().positionCount }}</span>
+  </div>
+  <div class="psummary__card">
+    <span class="psummary__label">Total Invested</span>
+    <span class="psummary__value font-mono">${{ summary().totalInvested.toFixed(2) }}</span>
+  </div>
+  <div class="psummary__card">
+    <span class="psummary__label">Current Value</span>
+    <span class="psummary__value font-mono">${{ summary().currentValue.toFixed(2) }}</span>
+  </div>
+  <div class="psummary__card">
+    <span class="psummary__label">Total P&amp;L</span>
+    <span class="psummary__value font-mono"
+          [class.text-gain]="summary().totalGainLoss >= 0"
+          [class.text-loss]="summary().totalGainLoss < 0">
+      {{ summary().totalGainLoss >= 0 ? '+' : '' }}${{ summary().totalGainLoss.toFixed(2) }}
+      ({{ summary().totalGainLossPercent >= 0 ? '+' : '' }}{{ summary().totalGainLossPercent.toFixed(2) }}%)
+    </span>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.cform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  container-type: inline-size;
+}
+
+.cform__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.cform__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-sm);
+}
+
+.cform__submit {
+  min-width: 160px;
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--text-base);
+}
+
+.cform__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cform__spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: form-spin 0.6s linear infinite;
+}
+
+@keyframes form-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Container query for narrow form ─────────────────────────────── */
+@container (max-width: 500px) {
+  .cform__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cform {
+    padding: var(--space-lg);
+  }
+
+  .cform__actions {
+    justify-content: stretch;
+  }
+
+  .cform__submit {
+    width: 100%;
+  }
+}

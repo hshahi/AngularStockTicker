@@ -1,0 +1,54 @@
+<div class="watchlist">
+  <div class="watchlist__header">
+    <h1 class="watchlist__title">My Watchlist</h1>
+    <div class="watchlist__stats">
+      <span class="watchlist__stat">
+        <span class="watchlist__stat-label">Stocks</span>
+        <span class="watchlist__stat-value font-mono">{{ watchlistStocks().length }}</span>
+      </span>
+      <span class="watchlist__stat">
+        <span class="watchlist__stat-label">Day Change</span>
+        <span class="watchlist__stat-value font-mono"
+              [class.text-gain]="totalChange() >= 0"
+              [class.text-loss]="totalChange() < 0">
+          {{ totalChange() >= 0 ? '+' : '' }}{{ totalChange().toFixed(2) }}
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <load-wrapper [source]="stocksData">
+    <ng-template #loading>
+      <div class="watchlist__loading">
+        <div class="watchlist__spinner"></div>
+        <p>Loading watchlist…</p>
+      </div>
+    </ng-template>
+
+    <ng-template #content>
+      @if (watchlistStocks().length === 0) {
+        <div class="watchlist__empty">
+          <p class="watchlist__empty-icon">📋</p>
+          <p class="watchlist__empty-text">Your watchlist is empty</p>
+          <p class="watchlist__empty-hint">Add stocks from the Dashboard to track them here.</p>
+        </div>
+      } @else {
+        <div class="watchlist__grid">
+          @for (stock of watchlistStocks(); track stock.id) {
+            <app-watchlist-card
+              [stock]="stock"
+              (remove)="onRemove($event)"
+            />
+          }
+        </div>
+      }
+    </ng-template>
+
+    <ng-template #error let-ctx>
+      <div class="watchlist__error">
+        <p>⚠ Failed to load watchlist data</p>
+        <button class="btn btn--primary" (click)="ctx.retry()">Retry</button>
+      </div>
+    </ng-template>
+  </load-wrapper>
+</div>

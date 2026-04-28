@@ -1,0 +1,18 @@
+<div class="summary">
+  <div class="summary__card">
+    <span class="summary__label">Total Stocks</span>
+    <span class="summary__value font-mono">{{ totalStocks() }}</span>
+  </div>
+  <div class="summary__card">
+    <span class="summary__label">Market Cap</span>
+    <span class="summary__value font-mono">{{ formatMarketCap(totalMarketCap()) }}</span>
+  </div>
+  <div class="summary__card">
+    <span class="summary__label">Gainers</span>
+    <span class="summary__value summary__value--gain font-mono">{{ gainersCount() }}</span>
+  </div>
+  <div class="summary__card">
+    <span class="summary__label">Losers</span>
+    <span class="summary__value summary__value--loss font-mono">{{ losersCount() }}</span>
+  </div>
+</div>

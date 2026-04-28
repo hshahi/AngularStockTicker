@@ -1,0 +1,29 @@
+<section class="range">
+  <h2 class="range__title">52-Week Range</h2>
+
+  <div class="range__bar-container">
+    <div class="range__labels">
+      <span class="range__label font-mono">${{ stock().low52w.toFixed(2) }}</span>
+      <span class="range__label range__label--position font-mono">{{ rangeLabel() }}</span>
+      <span class="range__label font-mono">${{ stock().high52w.toFixed(2) }}</span>
+    </div>
+
+    <div class="range__track">
+      <div class="range__fill"
+           [style.width.%]="rangePercent()"
+           [class.range__fill--gain]="stock().isGain"
+           [class.range__fill--loss]="!stock().isGain">
+      </div>
+      <div class="range__marker"
+           [style.left.%]="rangePercent()"
+           [attr.aria-label]="'Current price: ' + stock().formattedPrice">
+        <span class="range__marker-price font-mono" [class]="tooltipAlign()">{{ stock().formattedPrice }}</span>
+      </div>
+    </div>
+
+    <div class="range__endpoints">
+      <span class="range__endpoint">52W Low</span>
+      <span class="range__endpoint">52W High</span>
+    </div>
+  </div>
+</section>

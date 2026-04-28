@@ -1,0 +1,95 @@
+:host {
+  display: table-row;
+  contain: content;
+}
+
+.ticker-row__td {
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+/* ── Symbol Column ───────────────────────────────────────────────── */
+
+.ticker-row__td--symbol {
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.ticker-row__td--right {
+  text-align: right;
+}
+
+.ticker-row__arrow {
+  font-size: 0.65rem;
+  margin-left: 4px;
+}
+
+/* ── Direction States ────────────────────────────────────────────── */
+
+:host(.ticker-row--up) .ticker-row__td {
+  color: var(--color-gain);
+}
+
+:host(.ticker-row--up) .ticker-row__td--symbol {
+  color: var(--color-gain);
+}
+
+:host(.ticker-row--down) .ticker-row__td {
+  color: var(--color-loss);
+}
+
+:host(.ticker-row--down) .ticker-row__td--symbol {
+  color: var(--color-loss);
+}
+
+:host(.ticker-row--unchanged) .ticker-row__td {
+  color: var(--color-text-muted);
+}
+
+/* ── Flash Animations ────────────────────────────────────────────── */
+
+:host(.ticker-row--flash-up) .ticker-row__td {
+  animation: flash-up 0.4s ease-out;
+}
+
+:host(.ticker-row--flash-down) .ticker-row__td {
+  animation: flash-down 0.4s ease-out;
+}
+
+@keyframes flash-up {
+  0% { background-color: color-mix(in srgb, var(--color-gain) 25%, transparent); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flash-down {
+  0% { background-color: color-mix(in srgb, var(--color-loss) 25%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* ── Responsive: hide columns via classes ─────────────────────────
+   The parent ticker-table has container-type: inline-size.
+   However, table-row children cannot query the table's container
+   directly, so we use @media as a fallback for the row cells.
+   The <th> headers are hidden by the parent's @container queries.
+   ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .ticker-row__td--hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .ticker-row__td--hide-sm {
+    display: none;
+  }
+
+  .ticker-row__td {
+    padding: 3px 6px;
+  }
+}

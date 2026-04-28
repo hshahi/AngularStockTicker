@@ -1,0 +1,88 @@
+<form class="cform" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="cform__grid">
+    <div class="form-group">
+      <label class="form-label" for="name">Full Name</label>
+      <input
+        class="form-input"
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="John Doe"
+        autocomplete="name"
+      />
+      @if (hasError('name', 'required')) {
+        <span class="form-error">Name is required.</span>
+      }
+      @if (hasError('name', 'minlength')) {
+        <span class="form-error">Name must be at least 2 characters.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email Address</label>
+      <input
+        class="form-input"
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="john@example.com"
+        autocomplete="email"
+      />
+      @if (hasError('email', 'required')) {
+        <span class="form-error">Email is required.</span>
+      }
+      @if (hasError('email', 'email')) {
+        <span class="form-error">Please enter a valid email address.</span>
+      }
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="subject">Subject</label>
+    <input
+      class="form-input"
+      id="subject"
+      type="text"
+      formControlName="subject"
+      placeholder="Market data inquiry"
+    />
+    @if (hasError('subject', 'required')) {
+      <span class="form-error">Subject is required.</span>
+    }
+    @if (hasError('subject', 'minlength')) {
+      <span class="form-error">Subject must be at least 3 characters.</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="message">Message</label>
+    <textarea
+      class="form-input form-textarea"
+      id="message"
+      formControlName="message"
+      placeholder="Tell us how we can help…"
+      rows="5"
+    ></textarea>
+    @if (hasError('message', 'required')) {
+      <span class="form-error">Message is required.</span>
+    }
+    @if (hasError('message', 'minlength')) {
+      <span class="form-error">Message must be at least 10 characters.</span>
+    }
+  </div>
+
+  <div class="cform__actions">
+    <button
+      type="submit"
+      class="btn btn--primary cform__submit"
+      [disabled]="submitting()"
+    >
+      @if (submitting()) {
+        <span class="cform__spinner"></span>
+        Sending…
+      } @else {
+        Send Message
+      }
+    </button>
+  </div>
+</form>

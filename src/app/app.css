@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+.main-content {
+  background: var(--color-bg);
+}

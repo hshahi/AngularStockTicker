@@ -1,0 +1,110 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.dashboard__title {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-3xl);
+  color: var(--color-text-secondary);
+}
+
+.dashboard__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard__movers {
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard__movers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-lg);
+}
+
+.dashboard__mover-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard__mover-card--gain {
+  border-left: 3px solid var(--color-gain);
+}
+
+.dashboard__mover-card--loss {
+  border-left: 3px solid var(--color-loss);
+}
+
+.dashboard__mover-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-md);
+}
+
+.dashboard__mover-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-bg-muted);
+}
+
+.dashboard__mover-item:last-child {
+  border-bottom: none;
+}
+
+.dashboard__mover-symbol {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+
+.dashboard__section-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-md);
+}
+
+.dashboard__sectors-section {
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard__table-section {
+  margin-top: var(--space-lg);
+}
+
+.dashboard__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-3xl);
+  text-align: center;
+  color: var(--color-danger);
+}

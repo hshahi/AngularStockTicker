@@ -1,0 +1,46 @@
+<article class="wcard" (click)="onCardClick()">
+  <div class="wcard__top">
+    <div class="wcard__identity">
+      <span class="wcard__symbol">{{ stock().symbol }}</span>
+      <span class="wcard__name">{{ stock().name }}</span>
+    </div>
+    <button class="wcard__remove" (click)="onRemove($event)" aria-label="Remove from watchlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="wcard__price-row">
+    <span class="wcard__price font-mono">{{ stock().formattedPrice }}</span>
+    <span class="wcard__change font-mono"
+          [class.wcard__change--gain]="stock().isGain"
+          [class.wcard__change--loss]="!stock().isGain">
+      {{ stock().formattedChange }}
+    </span>
+  </div>
+
+  <div class="wcard__details">
+    <div class="wcard__detail">
+      <span class="wcard__detail-label">Volume</span>
+      <span class="wcard__detail-value font-mono">{{ stock().formattedVolume }}</span>
+    </div>
+    <div class="wcard__detail">
+      <span class="wcard__detail-label">Market Cap</span>
+      <span class="wcard__detail-value font-mono">{{ stock().formattedMarketCap }}</span>
+    </div>
+    <div class="wcard__detail">
+      <span class="wcard__detail-label">52W High</span>
+      <span class="wcard__detail-value font-mono">${{ stock().high52w.toFixed(2) }}</span>
+    </div>
+    <div class="wcard__detail">
+      <span class="wcard__detail-label">52W Low</span>
+      <span class="wcard__detail-value font-mono">${{ stock().low52w.toFixed(2) }}</span>
+    </div>
+  </div>
+
+  <div class="wcard__sector">
+    <span class="wcard__sector-badge">{{ stock().sector }}</span>
+  </div>
+</article>

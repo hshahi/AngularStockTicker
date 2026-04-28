@@ -1,0 +1,17 @@
+<div class="detail-header">
+  <div class="detail-header__badge">
+    <span class="detail-header__symbol">{{ stock().symbol }}</span>
+    <span class="detail-header__sector">{{ stock().sector }}</span>
+  </div>
+
+  <h1 class="detail-header__name">{{ stock().name }}</h1>
+
+  <div class="detail-header__price-row">
+    <span class="detail-header__price font-mono">{{ stock().formattedPrice }}</span>
+    <span class="detail-header__change font-mono"
+          [class.detail-header__change--gain]="stock().isGain"
+          [class.detail-header__change--loss]="!stock().isGain">
+      {{ stock().formattedChange }}
+    </span>
+  </div>
+</div>

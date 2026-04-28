@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  margin-bottom: var(--space-xl);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-md);
+}
+
+.summary__card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-sm);
+  container-type: inline-size;
+}
+
+.summary__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary__value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.summary__value--gain {
+  color: var(--color-gain);
+}
+
+.summary__value--loss {
+  color: var(--color-loss);
+}
+
+/* Container query for small cards */
+@container (max-width: 200px) {
+  .summary__value {
+    font-size: var(--text-lg);
+  }
+}

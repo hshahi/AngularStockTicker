@@ -1,0 +1,67 @@
+<div class="dashboard">
+  <h1 class="dashboard__title">Market Dashboard</h1>
+
+  <load-wrapper [source]="stocksData">
+    <ng-template #loading>
+      <div class="dashboard__loading">
+        <div class="dashboard__spinner"></div>
+        <p>Loading market data…</p>
+      </div>
+    </ng-template>
+
+    <ng-template #content let-stocks>
+      <app-market-summary
+        [totalStocks]="stockCount()"
+        [totalMarketCap]="totalMarketCap()"
+        [gainersCount]="gainers().length"
+        [losersCount]="losers().length"
+      />
+
+      <section class="dashboard__movers">
+        <div class="dashboard__movers-grid">
+          <div class="dashboard__mover-card dashboard__mover-card--gain">
+            <h3 class="dashboard__mover-title">🔺 Top Gainers</h3>
+            @for (stock of gainers(); track stock.id) {
+              <div class="dashboard__mover-item">
+                <span class="dashboard__mover-symbol">{{ stock.symbol }}</span>
+                <span class="text-gain font-mono">{{ stock.formattedChange }}</span>
+              </div>
+            }
+          </div>
+          <div class="dashboard__mover-card dashboard__mover-card--loss">
+            <h3 class="dashboard__mover-title">🔻 Top Losers</h3>
+            @for (stock of losers(); track stock.id) {
+              <div class="dashboard__mover-item">
+                <span class="dashboard__mover-symbol">{{ stock.symbol }}</span>
+                <span class="text-loss font-mono">{{ stock.formattedChange }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard__sectors-section">
+        <app-sector-breakdown
+          [stocks]="stocks"
+          [activeSector]="activeSector()"
+          (sectorSelect)="onSectorSelect($event)"
+        />
+      </section>
+
+      <section class="dashboard__table-section">
+        <h2 class="dashboard__section-title">{{ tableTitle() }}</h2>
+        <app-stock-table
+          [stocks]="filteredStocks()"
+          (toggleWatchlist)="onToggleWatchlist($event)"
+        />
+      </section>
+    </ng-template>
+
+    <ng-template #error let-error let-retry="retry">
+      <div class="dashboard__error">
+        <p>⚠ Failed to load market data</p>
+        <button class="btn btn--primary" (click)="retry()">Retry</button>
+      </div>
+    </ng-template>
+  </load-wrapper>
+</div>

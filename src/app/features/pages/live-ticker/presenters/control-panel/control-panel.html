@@ -1,0 +1,80 @@
+<div class="panel">
+  <div class="panel__title">Controls</div>
+
+  <!-- Data Rate Slider -->
+  <div class="panel__row">
+    <label class="panel__label">Data Rate</label>
+    <div class="panel__slider-container">
+      <input
+        type="range"
+        class="panel__slider"
+        min="0"
+        max="100"
+        step="1"
+        [value]="sliderValue"
+        (input)="onSliderInput($event)"
+      />
+      <span class="panel__rate-value font-mono">{{ formatRate(dataRate()) }}</span>
+    </div>
+  </div>
+
+  <!-- Stock Count Selector -->
+  <div class="panel__row">
+    <label class="panel__label">Stocks</label>
+    <div class="panel__count-group">
+      @for (count of stockCountOptions; track count) {
+        <button
+          class="panel__count-btn"
+          [class.panel__count-btn--active]="stockCount() === count"
+          (click)="onStockCountSelect(count)"
+        >
+          {{ count }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Strategy Radio Buttons -->
+  <div class="panel__row">
+    <label class="panel__label">Strategy</label>
+    <div class="panel__strategy-group">
+      @for (s of strategies; track s.id) {
+        <div
+          class="panel__strategy-option"
+          [class.panel__strategy-option--selected]="strategy() === s.id"
+          (click)="onStrategySelect(s.id)"
+        >
+          <input
+            type="radio"
+            name="strategy"
+            [checked]="strategy() === s.id"
+            (change)="onStrategySelect(s.id)"
+          />
+          <div>
+            <span class="panel__strategy-name">{{ s.name }}</span>
+            <span class="panel__strategy-term">{{ s.industryTerm }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="panel__row">
+    <label class="panel__label">Actions</label>
+    <div class="panel__actions">
+      @if (isRunning()) {
+        <button class="panel__btn panel__btn--pause" (click)="onPause()">
+          ⏸ Pause
+        </button>
+      } @else {
+        <button class="panel__btn panel__btn--start" (click)="onStart()">
+          ▶ Start
+        </button>
+      }
+      <button class="panel__btn panel__btn--reset" (click)="onReset()">
+        ↺ Reset
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.range__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+}
+
+.range__bar-container {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.range__labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.range__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.range__label--position {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.range__track {
+  position: relative;
+  height: 8px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-sm);
+}
+
+.range__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+}
+
+.range__fill--gain {
+  background: linear-gradient(90deg, var(--color-success-light), var(--color-gain));
+}
+
+.range__fill--loss {
+  background: linear-gradient(90deg, var(--color-danger-light), var(--color-loss));
+}
+
+.range__marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  background: var(--color-bg-elevated);
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  transition: left var(--transition-base);
+}
+
+.range__marker-price {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  white-space: nowrap;
+  background: var(--color-bg-surface);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Clamp tooltip so it doesn't overflow container edges */
+.range__marker[style*="left: 0"] .range__marker-price,
+.range__marker-price {
+  /* Use clamp to keep tooltip within bounds */
+}
+
+/* When marker is near left edge, anchor tooltip to the left */
+.range__marker-price--left {
+  left: 0;
+  transform: none;
+}
+
+/* When marker is near right edge, anchor tooltip to the right */
+.range__marker-price--right {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.range__endpoints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-xl);
+}
+
+.range__endpoint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@container (max-width: 400px) {
+  .range__bar-container {
+    padding: var(--space-md) var(--space-md);
+  }
+
+  .range__label {
+    font-size: var(--text-xs);
+  }
+
+  .range__marker-price {
+    font-size: var(--text-xs);
+    padding: 2px var(--space-xs);
+  }
+
+  .range__endpoints {
+    margin-top: var(--space-lg);
+  }
+}

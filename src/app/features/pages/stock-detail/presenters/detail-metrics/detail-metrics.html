@@ -1,0 +1,33 @@
+<section class="metrics">
+  <h2 class="metrics__title">Key Metrics</h2>
+  <div class="metrics__grid">
+    <div class="metrics__item">
+      <span class="metrics__label">Volume</span>
+      <span class="metrics__value font-mono">{{ stock().formattedVolume }}</span>
+    </div>
+    <div class="metrics__item">
+      <span class="metrics__label">Market Cap</span>
+      <span class="metrics__value font-mono">{{ stock().formattedMarketCap }}</span>
+    </div>
+    <div class="metrics__item">
+      <span class="metrics__label">Day Change</span>
+      <span class="metrics__value font-mono"
+            [class.text-gain]="stock().isGain"
+            [class.text-loss]="!stock().isGain">
+        {{ stock().change >= 0 ? '+' : '' }}{{ stock().changePercent.toFixed(2) }}%
+      </span>
+    </div>
+    <div class="metrics__item">
+      <span class="metrics__label">Sector</span>
+      <span class="metrics__value">{{ stock().sector }}</span>
+    </div>
+    <div class="metrics__item">
+      <span class="metrics__label">52W High</span>
+      <span class="metrics__value font-mono">${{ stock().high52w.toFixed(2) }}</span>
+    </div>
+    <div class="metrics__item">
+      <span class="metrics__label">52W Low</span>
+      <span class="metrics__value font-mono">${{ stock().low52w.toFixed(2) }}</span>
+    </div>
+  </div>
+</section>

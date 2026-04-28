@@ -1,0 +1,146 @@
+<!-- ── View Toggle ──────────────────────────────────────────────── -->
+<div class="view-toggle">
+  <button
+    class="view-toggle__btn"
+    [class.view-toggle__btn--active]="viewMode() === 'table'"
+    (click)="toggleView()"
+    [attr.aria-label]="viewMode() === 'table' ? 'Switch to card view' : 'Switch to table view'"
+    [attr.title]="viewMode() === 'table' ? 'Switch to cards' : 'Switch to table'">
+    @if (viewMode() === 'table') {
+      <!-- Grid/Card icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </svg>
+    } @else {
+      <!-- Table/List icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg>
+    }
+  </button>
+</div>
+
+<div class="ptable-wrapper">
+  <!-- ── Table View ──────────────────────────────────────────────── -->
+  @if (viewMode() === 'table') {
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th class="ptable__th">Symbol</th>
+          <th class="ptable__th ptable__th--right">Shares</th>
+          <th class="ptable__th ptable__th--right">Buy Price</th>
+          <th class="ptable__th ptable__th--right">Current Price</th>
+          <th class="ptable__th ptable__th--right">Current Value</th>
+          <th class="ptable__th ptable__th--right ptable__th--hide-sm">P&amp;L</th>
+          <th class="ptable__th ptable__th--right ptable__th--hide-md">Allocation</th>
+          <th class="ptable__th ptable__th--center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of positions(); track item.position.id) {
+          <tr class="ptable__row">
+            <td class="ptable__td">
+              <span class="ptable__symbol">{{ item.position.symbol }}</span>
+              @if (item.stock) {
+                <span class="ptable__name">{{ item.stock.name }}</span>
+              }
+            </td>
+            <td class="ptable__td ptable__td--right font-mono">{{ item.position.shares }}</td>
+            <td class="ptable__td ptable__td--right font-mono">${{ item.position.buyPrice.toFixed(2) }}</td>
+            <td class="ptable__td ptable__td--right font-mono">${{ item.currentPrice.toFixed(2) }}</td>
+            <td class="ptable__td ptable__td--right font-mono">${{ item.currentValue.toFixed(2) }}</td>
+            <td class="ptable__td ptable__td--right ptable__td--hide-sm font-mono"
+                [class.text-gain]="item.gainLoss >= 0"
+                [class.text-loss]="item.gainLoss < 0">
+              {{ item.gainLoss >= 0 ? '+' : '' }}${{ item.gainLoss.toFixed(2) }}
+              <span class="ptable__pct">({{ item.gainLossPercent >= 0 ? '+' : '' }}{{ item.gainLossPercent.toFixed(2) }}%)</span>
+            </td>
+            <td class="ptable__td ptable__td--right ptable__td--hide-md font-mono">
+              {{ item.allocationPercent.toFixed(1) }}%
+            </td>
+            <td class="ptable__td ptable__td--center">
+              <button class="ptable__remove" (click)="onRemove($event, item.position.id)" aria-label="Remove position">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="ptable__td ptable__td--empty" colspan="8">
+              No positions yet. Add one above.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <!-- ── Card View ───────────────────────────────────────────────── -->
+  @if (viewMode() === 'cards') {
+    <div class="ptable-cards">
+      @for (item of positions(); track item.position.id) {
+        <article class="ptable-card">
+          <div class="ptable-card__header">
+            <div class="ptable-card__identity">
+              <span class="ptable-card__symbol">{{ item.position.symbol }}</span>
+              @if (item.stock) {
+                <span class="ptable-card__name">{{ item.stock.name }}</span>
+              }
+            </div>
+            <button class="ptable__remove" (click)="onRemove($event, item.position.id)" aria-label="Remove position">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="ptable-card__pl"
+               [class.text-gain]="item.gainLoss >= 0"
+               [class.text-loss]="item.gainLoss < 0">
+            {{ item.gainLoss >= 0 ? '+' : '' }}${{ item.gainLoss.toFixed(2) }}
+            <span class="ptable-card__pl-pct">({{ item.gainLossPercent >= 0 ? '+' : '' }}{{ item.gainLossPercent.toFixed(2) }}%)</span>
+          </div>
+
+          <div class="ptable-card__metrics">
+            <div class="ptable-card__metric">
+              <span class="ptable-card__metric-label">Shares</span>
+              <span class="ptable-card__metric-value font-mono">{{ item.position.shares }}</span>
+            </div>
+            <div class="ptable-card__metric">
+              <span class="ptable-card__metric-label">Buy Price</span>
+              <span class="ptable-card__metric-value font-mono">${{ item.position.buyPrice.toFixed(2) }}</span>
+            </div>
+            <div class="ptable-card__metric">
+              <span class="ptable-card__metric-label">Current</span>
+              <span class="ptable-card__metric-value font-mono">${{ item.currentPrice.toFixed(2) }}</span>
+            </div>
+            <div class="ptable-card__metric">
+              <span class="ptable-card__metric-label">Value</span>
+              <span class="ptable-card__metric-value font-mono">${{ item.currentValue.toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <div class="ptable-card__footer">
+            <span class="ptable-card__alloc font-mono">{{ item.allocationPercent.toFixed(1) }}% allocation</span>
+          </div>
+        </article>
+      } @empty {
+        <div class="ptable-card ptable-card--empty">
+          No positions yet. Add one above.
+        </div>
+      }
+    </div>
+  }
+</div>

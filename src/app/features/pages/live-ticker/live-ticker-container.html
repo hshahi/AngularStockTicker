@@ -1,0 +1,22 @@
+<div class="live-ticker">
+  <h1 class="live-ticker__title">
+    <span class="live-ticker__icon">📈</span>
+    Live Stock Ticker
+    <span class="live-ticker__subtitle">Real-time Performance Demo</span>
+  </h1>
+
+  <app-control-panel
+    [dataRate]="config().dataRate"
+    [strategy]="config().strategy"
+    [stockCount]="config().stockCount"
+    [isRunning]="config().isRunning"
+    (rateChange)="onRateChange($event)"
+    (strategyChange)="onStrategyChange($event)"
+    (stockCountChange)="onStockCountChange($event)"
+    (streamStart)="onStart()"
+    (streamPause)="onPause()"
+    (streamReset)="onReset()"
+  />
+
+  <app-ticker-table [stocks]="stocks()" />
+</div>

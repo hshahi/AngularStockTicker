@@ -1,0 +1,12 @@
+<td class="ticker-row__td ticker-row__td--symbol">{{ data().symbol }}</td>
+<td class="ticker-row__td ticker-row__td--right font-mono">
+  {{ data().formattedPrice }}
+  <span class="ticker-row__arrow">{{ data().arrow }}</span>
+</td>
+<td class="ticker-row__td ticker-row__td--right font-mono">{{ data().formattedChange }}</td>
+<td class="ticker-row__td ticker-row__td--right font-mono">{{ data().formattedPercent }}</td>
+<td class="ticker-row__td ticker-row__td--right ticker-row__td--hide-sm font-mono">{{ data().formattedVolume }}</td>
+<td class="ticker-row__td ticker-row__td--right ticker-row__td--hide-md font-mono">{{ data().bid.toFixed(2) }}</td>
+<td class="ticker-row__td ticker-row__td--right ticker-row__td--hide-md font-mono">{{ data().ask.toFixed(2) }}</td>
+<td class="ticker-row__td ticker-row__td--right ticker-row__td--hide-md font-mono">{{ data().high.toFixed(2) }}</td>
+<td class="ticker-row__td ticker-row__td--right ticker-row__td--hide-md font-mono">{{ data().low.toFixed(2) }}</td>

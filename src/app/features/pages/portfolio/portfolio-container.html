@@ -1,0 +1,27 @@
+<div class="portfolio">
+  <div class="portfolio__header">
+    <h1 class="portfolio__title">📊 Portfolio Tracker</h1>
+    @if (positions().length > 0) {
+      <button class="btn btn--danger portfolio__clear" (click)="onClearAll()">
+        Clear All
+      </button>
+    }
+  </div>
+
+  @if (positions().length > 0) {
+    <app-portfolio-summary [summary]="summary()" />
+  }
+
+  <app-add-position
+    [availableSymbols]="availableSymbols()"
+    (addPosition)="onAddPosition($event)"
+  />
+
+  <section class="portfolio__positions">
+    <h2 class="portfolio__section-title">Positions</h2>
+    <app-positions-table
+      [positions]="positions()"
+      (removePosition)="onRemovePosition($event)"
+    />
+  </section>
+</div>

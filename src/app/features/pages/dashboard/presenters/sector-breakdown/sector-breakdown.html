@@ -1,0 +1,47 @@
+<section class="sectors">
+  <div class="sectors__header">
+    <h2 class="sectors__title">Sector Overview</h2>
+    @if (activeSector()) {
+      <button class="sectors__clear btn btn--outline" (click)="sectorSelect.emit(null)">
+        Clear Filter
+      </button>
+    }
+  </div>
+
+  <div class="sectors__grid">
+    @for (sector of sectors(); track sector.sector) {
+      <div class="sectors__card"
+           [class.sectors__card--active]="isActive(sector.sector)"
+           (click)="onSectorClick(sector.sector)">
+        <div class="sectors__card-header">
+          <div class="sectors__card-info">
+            <span class="sectors__card-name">{{ sector.sector }}</span>
+            <span class="sectors__card-count">{{ sector.stockCount }} {{ sector.stockCount === 1 ? 'stock' : 'stocks' }}</span>
+          </div>
+          <span class="sectors__card-change font-mono"
+                [class.text-gain]="sector.avgChangePercent >= 0"
+                [class.text-loss]="sector.avgChangePercent < 0">
+            {{ sector.avgChangePercent >= 0 ? '+' : '' }}{{ sector.avgChangePercent.toFixed(2) }}%
+          </span>
+        </div>
+
+        <div class="sectors__card-mcap">
+          <span class="sectors__card-mcap-label">Total Market Cap</span>
+          <span class="sectors__card-mcap-value font-mono">{{ sector.formattedMarketCap }}</span>
+        </div>
+
+        <div class="sectors__card-symbols">
+          @for (symbol of sector.symbols; track symbol) {
+            <span class="sectors__symbol-tag">{{ symbol }}</span>
+          }
+        </div>
+
+        @if (isActive(sector.sector)) {
+          <div class="sectors__card-active-indicator">
+            <span class="sectors__card-active-text">🔍 Filtering table</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

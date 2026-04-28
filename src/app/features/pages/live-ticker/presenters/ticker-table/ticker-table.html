@@ -1,0 +1,122 @@
+<!-- ── View Toggle ──────────────────────────────────────────────── -->
+<div class="view-toggle">
+  <button
+    class="view-toggle__btn"
+    (click)="toggleView()"
+    [attr.aria-label]="viewMode() === 'table' ? 'Switch to card view' : 'Switch to table view'"
+    [attr.title]="viewMode() === 'table' ? 'Switch to cards' : 'Switch to table'">
+    @if (viewMode() === 'table') {
+      <!-- Grid/Card icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </svg>
+    } @else {
+      <!-- Table/List icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg>
+    }
+  </button>
+</div>
+
+<div class="ticker-table-wrapper">
+  <!-- ── Table View ──────────────────────────────────────────────── -->
+  @if (viewMode() === 'table') {
+    <table class="ticker-table">
+      <thead>
+        <tr>
+          <th class="ticker-table__th ticker-table__th--left">Symbol</th>
+          <th class="ticker-table__th">Price</th>
+          <th class="ticker-table__th">Change</th>
+          <th class="ticker-table__th">%</th>
+          <th class="ticker-table__th ticker-table__th--hide-sm">Volume</th>
+          <th class="ticker-table__th ticker-table__th--hide-md">Bid</th>
+          <th class="ticker-table__th ticker-table__th--hide-md">Ask</th>
+          <th class="ticker-table__th ticker-table__th--hide-md">High</th>
+          <th class="ticker-table__th ticker-table__th--hide-md">Low</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (isEmpty()) {
+          <tr>
+            <td colspan="9">
+              <div class="ticker-table__empty">
+                <div class="ticker-table__empty-icon">📊</div>
+                <p>No stock data yet</p>
+                <p>Press <strong>Start</strong> to begin streaming</p>
+              </div>
+            </td>
+          </tr>
+        } @else {
+          @for (tick of stocksArray(); track tick.symbol) {
+            <app-ticker-row [data]="tick" />
+          }
+        }
+      </tbody>
+    </table>
+  }
+
+  <!-- ── Card View ───────────────────────────────────────────────── -->
+  @if (viewMode() === 'cards') {
+    @if (isEmpty()) {
+      <div class="ticker-cards__empty">
+        <div class="ticker-table__empty-icon">📊</div>
+        <p>No stock data yet</p>
+        <p>Press <strong>Start</strong> to begin streaming</p>
+      </div>
+    } @else {
+      <div class="ticker-cards">
+        @for (tick of stocksArray(); track tick.symbol) {
+          <article class="ticker-card"
+                   [class.ticker-card--up]="tick.direction === 'up'"
+                   [class.ticker-card--down]="tick.direction === 'down'">
+            <div class="ticker-card__header">
+              <span class="ticker-card__symbol">{{ tick.symbol }}</span>
+              <span class="ticker-card__arrow">{{ tick.arrow }}</span>
+            </div>
+
+            <div class="ticker-card__price-row">
+              <span class="ticker-card__price font-mono">{{ tick.formattedPrice }}</span>
+              <span class="ticker-card__change font-mono"
+                    [class.ticker-card__change--gain]="tick.direction === 'up'"
+                    [class.ticker-card__change--loss]="tick.direction === 'down'">
+                {{ tick.formattedChange }} ({{ tick.formattedPercent }})
+              </span>
+            </div>
+
+            <div class="ticker-card__metrics">
+              <div class="ticker-card__metric">
+                <span class="ticker-card__metric-label">Volume</span>
+                <span class="ticker-card__metric-value font-mono">{{ tick.formattedVolume }}</span>
+              </div>
+              <div class="ticker-card__metric">
+                <span class="ticker-card__metric-label">Bid</span>
+                <span class="ticker-card__metric-value font-mono">{{ tick.bid.toFixed(2) }}</span>
+              </div>
+              <div class="ticker-card__metric">
+                <span class="ticker-card__metric-label">Ask</span>
+                <span class="ticker-card__metric-value font-mono">{{ tick.ask.toFixed(2) }}</span>
+              </div>
+              <div class="ticker-card__metric">
+                <span class="ticker-card__metric-label">High</span>
+                <span class="ticker-card__metric-value font-mono">{{ tick.high.toFixed(2) }}</span>
+              </div>
+              <div class="ticker-card__metric">
+                <span class="ticker-card__metric-label">Low</span>
+                <span class="ticker-card__metric-value font-mono">{{ tick.low.toFixed(2) }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  }
+</div>

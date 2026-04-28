@@ -1,0 +1,88 @@
+<div class="table-wrapper">
+  <!-- ── Desktop: Table ──────────────────────────────────────────── -->
+  <table class="stock-table stock-table--desktop">
+    <thead>
+      <tr>
+        <th class="stock-table__th">Symbol</th>
+        <th class="stock-table__th">Name</th>
+        <th class="stock-table__th stock-table__th--right">Price</th>
+        <th class="stock-table__th stock-table__th--right">Change</th>
+        <th class="stock-table__th stock-table__th--right stock-table__th--hide-sm">Volume</th>
+        <th class="stock-table__th stock-table__th--right stock-table__th--hide-md">Market Cap</th>
+        <th class="stock-table__th stock-table__th--right stock-table__th--hide-md">Sector</th>
+        <th class="stock-table__th stock-table__th--center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (stock of stocks(); track stock.id) {
+        <tr class="stock-table__row stock-table__row--clickable" (click)="onRowClick(stock)">
+          <td class="stock-table__td">
+            <span class="stock-table__symbol">{{ stock.symbol }}</span>
+          </td>
+          <td class="stock-table__td stock-table__td--name">{{ stock.name }}</td>
+          <td class="stock-table__td stock-table__td--right font-mono">{{ stock.formattedPrice }}</td>
+          <td class="stock-table__td stock-table__td--right font-mono"
+              [class.text-gain]="stock.isGain"
+              [class.text-loss]="!stock.isGain">
+            {{ stock.formattedChange }}
+          </td>
+          <td class="stock-table__td stock-table__td--right stock-table__td--hide-sm font-mono">
+            {{ stock.formattedVolume }}
+          </td>
+          <td class="stock-table__td stock-table__td--right stock-table__td--hide-md font-mono">
+            {{ stock.formattedMarketCap }}
+          </td>
+          <td class="stock-table__td stock-table__td--hide-md">
+            <span class="stock-table__sector">{{ stock.sector }}</span>
+          </td>
+          <td class="stock-table__td stock-table__td--center">
+            <button class="stock-table__action" (click)="onToggle($event, stock)" aria-label="Toggle watchlist">
+              ☆
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- ── Mobile: Cards ───────────────────────────────────────────── -->
+  <div class="stock-cards">
+    @for (stock of stocks(); track stock.id) {
+      <article class="stock-card" (click)="onRowClick(stock)">
+        <div class="stock-card__header">
+          <div class="stock-card__identity">
+            <span class="stock-card__symbol">{{ stock.symbol }}</span>
+            <span class="stock-card__name">{{ stock.name }}</span>
+          </div>
+          <button class="stock-table__action" (click)="onToggle($event, stock)" aria-label="Toggle watchlist">
+            ☆
+          </button>
+        </div>
+
+        <div class="stock-card__price-row">
+          <span class="stock-card__price font-mono">{{ stock.formattedPrice }}</span>
+          <span class="stock-card__change font-mono"
+                [class.stock-card__change--gain]="stock.isGain"
+                [class.stock-card__change--loss]="!stock.isGain">
+            {{ stock.formattedChange }}
+          </span>
+        </div>
+
+        <div class="stock-card__details">
+          <div class="stock-card__detail">
+            <span class="stock-card__detail-label">Volume</span>
+            <span class="stock-card__detail-value font-mono">{{ stock.formattedVolume }}</span>
+          </div>
+          <div class="stock-card__detail">
+            <span class="stock-card__detail-label">Market Cap</span>
+            <span class="stock-card__detail-value font-mono">{{ stock.formattedMarketCap }}</span>
+          </div>
+        </div>
+
+        <div class="stock-card__sector-row">
+          <span class="stock-table__sector">{{ stock.sector }}</span>
+        </div>
+      </article>
+    }
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="add-pos">
+  <button class="btn btn--primary add-pos__toggle" (click)="onToggleForm()">
+    @if (showForm()) {
+      Cancel
+    } @else {
+      + Add Position
+    }
+  </button>
+
+  @if (showForm()) {
+    <div class="add-pos__form">
+      <div class="add-pos__fields">
+        <div class="form-group">
+          <label class="form-label" for="pos-symbol">Symbol</label>
+          <select
+            id="pos-symbol"
+            class="form-input"
+            [ngModel]="selectedSymbol()"
+            (ngModelChange)="onSymbolChange($event)">
+            <option value="" disabled>Select a stock…</option>
+            @for (symbol of availableSymbols(); track symbol) {
+              <option [value]="symbol">{{ symbol }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pos-shares">Shares</label>
+          <input
+            id="pos-shares"
+            type="number"
+            class="form-input"
+            placeholder="e.g. 10"
+            min="1"
+            step="1"
+            [ngModel]="shares()"
+            (ngModelChange)="onSharesChange($event)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pos-price">Buy Price ($)</label>
+          <input
+            id="pos-price"
+            type="number"
+            class="form-input"
+            placeholder="e.g. 150.00"
+            min="0.01"
+            step="0.01"
+            [ngModel]="buyPrice()"
+            (ngModelChange)="onBuyPriceChange($event)" />
+        </div>
+      </div>
+
+      <button
+        class="btn btn--primary add-pos__submit"
+        [disabled]="!isValid"
+        (click)="onSubmit()">
+        Add to Portfolio
+      </button>
+    </div>
+  }
+</div>

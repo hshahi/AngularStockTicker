@@ -1,0 +1,25 @@
+<div class="stock-detail">
+  @if (stock(); as stock) {
+    <app-detail-actions
+      [isInWatchlist]="inWatchlist()"
+      (back)="onBack()"
+      (toggleWatchlist)="onToggleWatchlist()"
+    />
+
+    <app-detail-header [stock]="stock" />
+
+    <div class="stock-detail__body">
+      <app-detail-range [stock]="stock" />
+      <app-detail-metrics [stock]="stock" />
+    </div>
+  } @else {
+    <div class="stock-detail__not-found">
+      <p class="stock-detail__not-found-icon">🔍</p>
+      <h2 class="stock-detail__not-found-title">Stock Not Found</h2>
+      <p class="stock-detail__not-found-text">
+        No stock found for symbol "{{ symbol() }}".
+      </p>
+      <button class="btn btn--primary" (click)="onBack()">Go Back</button>
+    </div>
+  }
+</div>
