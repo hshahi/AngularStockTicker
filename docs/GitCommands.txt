@@ -1,0 +1,127 @@
+** Setup (first-time configuration)
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+** Starting or copying a repo
+git init 	– create a new Git repository locally
+git clone 	– copy an existing repo from a remote source
+git clone https://github.com/user/repo.git
+
+** Checking status & history
+git status 	– shows changes, staged files, and branch info
+git log 	– shows commit history
+git diff 	– shows file changes not yet staged or committed
+
+** Working with changes
+git add – stage changes for commit
+git add .
+
+git commit – save staged changes to history
+git commit -m "Message describing changes"
+
+** Branching & switching work
+git branch – list, create, or delete branches
+git branch new-feature
+
+** git checkout / git switch – move between branches
+git switch main
+git checkout feature-branch
+git checkout -b feature-branch (Create and switch in one go)
+git switch   -c feature-branch (Create and switch in one go)
+
+Syncing with remote repositories
+git remote 	 – manage remote connections
+
+git fetch origin – download changes without applying them
+		 - (download but not merge so create local origin/main or origin/feature-branch)
+		  (so if you are on main locally or feature-branch locally it fetches to local origin/main or origin/feature-branch)
+	          (this is NOT a real branch you work on — it is a: remote-tracking branch (local copy of the remote state) a read-only snapshot)
+	          (You don’t commit here, You don’t normally edit here.)
+		  (Why it exists, origin/main is Git’s way of saying:“This is what the remote main branch looks like right now.”)
+main (your local branch)
+origin/main (tracking remote state or snapshot of remote)
+origin (the remote repo name)
+
+		  ( so after fetch you can compare, This shows: “What changed on the remote that I don’t have locally?)
+		  git diff main origin/main
+
+		  (Inspect commits: New commits on remote that I don’t have yet)
+		  git log main..origin/main
+
+		  (You can switch to the remote version, locally, This puts you in a detached HEAD state 'read-only mode')
+		  git checkout origin/main
+
+		  (If you want to safely work on it)
+		  git checkout -b temp-branch origin/main
+	
+git pull 	– fetch + merge changes to the current branch
+git push 	– upload local commits
+git push origin main
+
+
+** Undoing changes
+git restore 	– discard changes in working directory
+git reset 	– unstage or rollback commits
+git revert 	– safely undo a commit (creates a new commit)
+
+** Selectively apply changes (advanced)
+git rebase origin/main   (replay your work on top of remote, move your work on top of main, making everything up to date from remote)
+
+Or the following in order:
+git fetch origin
+git checkout feature-branch
+git rebase origin/main
+(if conflict, open the file, fix it the file or files)
+git add .
+git rebase --continue
+git push --force-with-lease origin feature-branch
+(cerate pull request and it is merge once approved)
+
+(If more changes requested, do the changes)
+git add .
+git commit --fixup <commit-hash> (if you want to target a specific commit)
+OR just 
+git commit --amend --no-edit (if the changes belong in your very last commit).
+
+(Re-Rebase Optional but recommended)
+git rebase -i --autosquash origin/main (to merge those fixes into the original commits)
+git push --force-with-lease
+
+** Mental Model to understand
+git add → choose what to save
+git commit → save snapshot
+git branch → create a pointer to snapshots
+git checkout/switch → move pointer
+git fetch → update remote pointer (origin/main)
+git merge/pull → combine histories
+git push → upload commits
+
+commits = snapshots
+branches = labels
+merge = combining timelines
+fetch/pull = syncing timelines
+
+***************************************************************
+NVM  -- https://github.com/coreybutler/nvm-windows
+
+node -v
+node --version
+npm --version
+Uninstall on Windows Via Control Panel
+
+download NVM from link above and install
+nvm version
+
+After installing NVM (important), Install a Node version right away:
+
+nvm install 18
+nvm use 18
+Then check:
+node -v
+Use .nvmrc in your projects
+
+
+
+
+
+
