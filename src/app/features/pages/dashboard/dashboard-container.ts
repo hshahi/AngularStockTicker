@@ -52,7 +52,9 @@ export class DashboardContainer extends ComponentBase implements OnInit {
   });
 
   ngOnInit(): void {
-    this.stockService.loadStocks();
+    if (!this.stockService.stocks.isLoaded()) {
+      this.stockService.loadStocks();
+    }
   }
 
   protected onToggleWatchlist(stock: Stock): void {
